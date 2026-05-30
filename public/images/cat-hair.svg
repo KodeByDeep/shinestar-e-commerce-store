@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+  <rect width="600" height="450" fill="#FDE8F0"/>
+  <ellipse cx="300" cy="190" rx="50" ry="30" fill="none" stroke="#8B1A38" stroke-width="3"/>
+  <path d="M260 190 Q300 140 340 190" fill="none" stroke="#C4294A" stroke-width="2"/>
+  <circle cx="300" cy="190" r="8" fill="#8B1A38"/>
+  <text x="300" y="320" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="bold" fill="#8B1A38">Hair Accessories</text>
+  <text x="300" y="350" text-anchor="middle" font-family="system-ui" font-size="14" fill="#666">Clips, Bands, Scrunchies</text>
+</svg>
