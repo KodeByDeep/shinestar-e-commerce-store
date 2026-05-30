@@ -2,7 +2,7 @@
 
 A modern, full-stack e-commerce marketplace for jewellery, hair accessories, and clothing. Built with Next.js 14, MongoDB, and Tailwind CSS — featuring a complete Seller Dashboard, smooth animations, and responsive design.
 
-🔗 **Live:** [salon.veloraweb.co.uk](https://salon.veloraweb.co.uk)
+🔗 **Live:** [shinestar.veloraweb.co.uk](https://shinestar.veloraweb.co.uk)
 
 ---
 
@@ -75,13 +75,22 @@ npm start
 
 ---
 
-## 🌐 Deployment (salon.veloraweb.co.uk)
+## 🌐 Deployment (shinestar.veloraweb.co.uk)
+
+### Push Code to GitHub
+
+```bash
+cd "c:\Users\Admin\Desktop\shinestar ecommerce website\nextjs"
+git add .
+git commit -m "Update: seller dashboard, responsive design, hosting config"
+git push origin main
+```
 
 ### Option 1: VPS with PM2 + Nginx
 
 ```bash
 # On your server
-git clone <your-repo> /var/www/shinestar
+git clone https://github.com/Deep4755/shinestar-e-commerce-store.git /var/www/shinestar
 cd /var/www/shinestar/nextjs
 npm install
 npm run build
@@ -92,20 +101,21 @@ pm2 save
 pm2 startup
 
 # Copy nginx config
-sudo cp nginx.conf /etc/nginx/sites-available/salon.veloraweb.co.uk
-sudo ln -s /etc/nginx/sites-available/salon.veloraweb.co.uk /etc/nginx/sites-enabled/
+sudo cp nginx.conf /etc/nginx/sites-available/shinestar.veloraweb.co.uk
+sudo ln -s /etc/nginx/sites-available/shinestar.veloraweb.co.uk /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 
 # SSL with Let's Encrypt
-sudo certbot --nginx -d salon.veloraweb.co.uk
+sudo certbot --nginx -d shinestar.veloraweb.co.uk
 ```
 
 ### Option 2: Vercel
-1. Push to GitHub
-2. Import on [vercel.com](https://vercel.com)
-3. Add environment variables
-4. Set custom domain: salon.veloraweb.co.uk
+1. Go to [vercel.com](https://vercel.com) → Import from GitHub
+2. Select `Deep4755/shinestar-e-commerce-store`
+3. Set root directory to `nextjs`
+4. Add environment variables (MONGODB_URI, JWT_SECRET, NEXT_PUBLIC_APP_URL)
+5. Add custom domain: shinestar.veloraweb.co.uk
 
 ### Option 3: Docker
 ```bash
@@ -190,7 +200,7 @@ Works on all devices — phones, tablets, laptops, desktops.
 
 ## 👤 Author
 
-**ShineStar** — [salon.veloraweb.co.uk](https://salon.veloraweb.co.uk)
+**ShineStar** — [shinestar.veloraweb.co.uk](https://shinestar.veloraweb.co.uk)
 
 Made with ✦
 "# shinestar-e-commerce-store" 
