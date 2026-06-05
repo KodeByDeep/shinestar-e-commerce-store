@@ -204,3 +204,4 @@ Works on all devices — phones, tablets, laptops, desktops.
 
 Made with ✦
 "# shinestar-e-commerce-store" 
+# Shinestar_ecoomerce-store
