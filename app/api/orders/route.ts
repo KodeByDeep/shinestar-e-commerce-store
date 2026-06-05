@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import Order from "@/lib/models/Order";
-import { requireAuth, requireAdmin, handleAuthError, apiError } from "@/lib/middleware";
+import { requireAdmin, handleAuthError, apiError } from "@/lib/middleware";
 import { getUserFromRequest } from "@/lib/auth";
 
 // GET /api/orders — admin only, get all orders
@@ -38,6 +38,9 @@ export async function POST(request: Request) {
       deliveryPrice,
       totalPrice,
       guestEmail,
+      isPaid,
+      paidAt,
+      paymentResult,
     } = await request.json();
 
     // Validate items not empty
@@ -77,10 +80,12 @@ export async function POST(request: Request) {
         postcode: String(shippingAddress.postcode).slice(0, 20),
         phone: String(shippingAddress.phone).slice(0, 20),
       },
-      paymentMethod: paymentMethod === "card" ? "card" : "card",
+      paymentMethod: ["card", "paypal"].includes(paymentMethod) ? paymentMethod : "card",
       itemsPrice: Math.max(0, Number(itemsPrice)),
       deliveryPrice: Math.max(0, Number(deliveryPrice)),
       totalPrice: Math.max(0, Number(totalPrice)),
+      ...(isPaid && { isPaid: true, paidAt: paidAt ? new Date(paidAt) : new Date() }),
+      ...(paymentResult && { paymentResult }),
       ...(guestEmail && { guestEmail: String(guestEmail).slice(0, 100) }),
     });
 

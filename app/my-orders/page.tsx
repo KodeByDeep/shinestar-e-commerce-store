@@ -21,9 +21,13 @@ export default function MyOrdersPage() {
       try {
         const res = await fetch("/api/orders/mine");
         const json = await res.json();
+        if (!res.ok) throw new Error(json.message || "Failed to load orders");
         setOrders(json.data || []);
-      } catch {}
-      setLoading(false);
+      } catch (err) {
+        console.error("Failed to fetch orders:", err);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchOrders();
   }, []);

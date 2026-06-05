@@ -43,7 +43,10 @@ export async function PUT(
       return apiError("Product not found", 404);
     }
 
-    Object.assign(product, body);
+    const allowed = ["name", "description", "price", "comparePrice", "images", "category", "stock", "sizes", "colours", "brand", "isActive"];
+    for (const key of allowed) {
+      if (key in body) (product as any)[key] = body[key];
+    }
     const updated = await product.save();
 
     return NextResponse.json({ success: true, data: updated });

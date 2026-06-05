@@ -12,11 +12,19 @@ export async function GET(request: Request) {
     const category = searchParams.get("category");
     const sort = searchParams.get("sort");
     const maxPrice = searchParams.get("maxPrice");
+    const search = searchParams.get("search");
 
     // Build filter object
     const filter: Record<string, unknown> = {};
     if (category) filter.category = category;
     if (maxPrice) filter.price = { $lte: Number(maxPrice) };
+    if (search) {
+      filter.$or = [
+        { name: { $regex: search, $options: "i" } },
+        { description: { $regex: search, $options: "i" } },
+        { brand: { $regex: search, $options: "i" } },
+      ];
+    }
 
     // Build sort object
     let sortOption: Record<string, 1 | -1> = { createdAt: -1 };

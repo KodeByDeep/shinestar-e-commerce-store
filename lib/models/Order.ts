@@ -3,6 +3,7 @@ import type { OrderStatus } from "@/types";
 
 export interface IOrderDocument extends Document {
   user: Schema.Types.ObjectId;
+  guestEmail?: string;
   items: {
     product: Schema.Types.ObjectId;
     name: string;
@@ -20,6 +21,12 @@ export interface IOrderDocument extends Document {
     phone: string;
   };
   paymentMethod: string;
+  paymentResult?: {
+    id: string;
+    status: string;
+    updateTime: string;
+    emailAddress: string;
+  };
   itemsPrice: number;
   deliveryPrice: number;
   totalPrice: number;
@@ -71,6 +78,13 @@ const orderSchema = new Schema<IOrderDocument>(
       type: String,
       enum: ["pending", "processing", "shipped", "delivered", "cancelled"],
       default: "pending",
+    },
+    guestEmail: { type: String },
+    paymentResult: {
+      id: { type: String },
+      status: { type: String },
+      updateTime: { type: String },
+      emailAddress: { type: String },
     },
     isPaid: { type: Boolean, default: false },
     paidAt: { type: Date },

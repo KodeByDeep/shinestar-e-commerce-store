@@ -1,0 +1,16 @@
+# Server / VPS files — not needed on Vercel
+nginx.conf
+deploy.sh
+setup-server.sh
+ecosystem.config.js
+Dockerfile
+.dockerignore
+
+# Local env files
+.env.local
+.env.production
+.env*.local
+
+# Dev artifacts
+.next
+node_modules

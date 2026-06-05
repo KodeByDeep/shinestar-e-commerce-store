@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const navSections = [
   {
@@ -39,8 +39,17 @@ const navSections = [
 
 export default function SellerLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (user === null) {
+      router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
+    }
+  }, [user, pathname, router]);
+
+  if (user === null) return null;
 
   return (
     <div className="flex min-h-[calc(100vh-56px)] sm:min-h-[calc(100vh-64px)] bg-gray-50">

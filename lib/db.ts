@@ -42,6 +42,7 @@ async function connectDB(): Promise<typeof mongoose> {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      maxPoolSize: 1, // keep connection count low on serverless (Vercel/Edge)
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((m) => {

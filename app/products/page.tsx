@@ -24,6 +24,7 @@ export default function ProductsPage() {
   const activeCategory = searchParams.get("category") || "All";
   const activeSort = searchParams.get("sort") || "popular";
   const maxPrice = searchParams.get("maxPrice") || "200";
+  const searchQuery = searchParams.get("search") || "";
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -32,6 +33,7 @@ export default function ProductsPage() {
       if (activeCategory !== "All") params.set("category", activeCategory);
       params.set("sort", activeSort);
       if (Number(maxPrice) < 200) params.set("maxPrice", maxPrice);
+      if (searchQuery) params.set("search", searchQuery);
 
       const res = await fetch(`/api/products?${params.toString()}`);
       const json = await res.json();
@@ -39,7 +41,7 @@ export default function ProductsPage() {
       setLoading(false);
     };
     fetchProducts();
-  }, [activeCategory, activeSort, maxPrice]);
+  }, [activeCategory, activeSort, maxPrice, searchQuery]);
 
   const updateParam = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -51,7 +53,9 @@ export default function ProductsPage() {
     router.push(`/products?${params.toString()}`);
   };
 
-  const title = activeCategory === "All" ? "All Products" : activeCategory;
+  const title = searchQuery
+    ? `Search results for "${searchQuery}"`
+    : activeCategory === "All" ? "All Products" : activeCategory;
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">

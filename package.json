@@ -10,6 +10,9 @@
     "seed": "npx tsx lib/seeder.ts"
   },
   "dependencies": {
+    "@paypal/react-paypal-js": "^10.0.0",
+    "@stripe/react-stripe-js": "^6.6.0",
+    "@stripe/stripe-js": "^9.7.0",
     "bcryptjs": "^2.4.3",
     "framer-motion": "^11.18.2",
     "jsonwebtoken": "^9.0.2",
@@ -17,6 +20,7 @@
     "next": "^14.2.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
+    "stripe": "^22.2.0",
     "swiper": "^12.2.0"
   },
   "devDependencies": {
