@@ -8,7 +8,7 @@ A full-stack ecommerce marketplace built with Next.js 14, MongoDB, Stripe, and P
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14, React 18, Tailwind CSS, Framer Motion
+- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS, Framer Motion
 - **Backend:** Next.js API Routes, MongoDB Atlas, Mongoose
 - **Auth:** JWT with httpOnly cookies
 - **Payments:** Stripe + PayPal
